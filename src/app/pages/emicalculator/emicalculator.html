@@ -1,0 +1,126 @@
+<app-emiheader></app-emiheader>
+<h2 class="text-center mt-5">EMI Calculator for Home Loan, Car Loan & Personal Loan</h2>
+<div class="container text-center">
+  <div class="row align-items-end justify-content-center">
+   
+    <div class="col ">
+     <div class="container py-4 ">
+
+
+  <!-- Loan Amount -->
+<form action="" (ngSubmit)="calculate()">
+    <div class="mb-4" >
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="fw-semibold"> Loan Amount</label>
+      <div class="input-group w-25">
+        <input type="text" class="form-control text-end" 
+        name="loan"
+         [(ngModel)] = "loanAmount"
+        value="50,00,000">
+        <span class="input-group-text">₹</span>
+      </div>
+    </div>
+    <input type="range"
+     name="loan"
+    [(ngModel)] = "loanAmount"
+    class="form-range slider-green" min="0" max="20000000" value="5000000">
+    <div class="d-flex justify-content-between small text-muted">
+      <span>0</span>
+      <span>25L</span>
+      <span>50L</span>
+      <span>1Cr</span>
+      <span>2Cr</span>
+    </div>
+  </div>
+
+  <!-- Interest Rate -->
+  <div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="fw-semibold">Interest Rate</label>
+      <div class="input-group w-25">
+        <input type="text"
+         name="interestRate"
+         [(ngModel)] = "interestRate"
+        class="form-control text-end" value="9">
+        <span class="input-group-text">%</span>
+      </div>
+    </div>
+    <input type="range"
+     name="interestRate"
+      [(ngModel)] = "interestRate"
+    class="form-range slider-green" min="5" max="20" step="0.1" value="9">
+    <div class="d-flex justify-content-between small text-muted">
+      <span>5</span>
+      <span>7.5</span>
+      <span>10</span>
+      <span>15</span>
+      <span>20</span>
+    </div>
+  </div>
+
+  <!-- Loan Tenure -->
+  <div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="fw-semibold">Loan Tenure</label>
+      <div class="input-group w-25">
+        <input type="text" 
+         name="tenure"
+         [(ngModel)] = "tenure"
+        class="form-control text-end" value="20">
+        <button class="btn btn-success">Yr</button>
+      </div>
+    </div>
+    <input type="range" 
+    
+    class="form-range slider-green" 
+     name="tenure"
+   [(ngModel)]="tenure"
+    min="1" max="30" value="20">
+    <div class="d-flex justify-content-between small text-muted">
+      <span>0</span>
+      <span>5</span>
+      <span>10</span>
+      <span>20</span>
+      <span>30</span>
+    </div>
+  </div>
+  <button class="btn bg-success px-3 text-white">Calculate</button>
+</form>
+
+  <!-- Result Section -->
+  <div class="row mt-5 bg-white p-4 rounded shadow-sm">
+
+    <!-- Left Results -->
+    <div class="col-md-6">
+      <div class="mb-4">
+        <h4 class="fw-bold">Loan EMI</h4>
+        <h5 class="value-box text-success fw-semibold">₹ {{emi}}</h5>
+      </div>
+
+      <div class="mb-4">
+        <h4 class="fw-bold">Total Interest Payable</h4>
+        <h5 class="fw-semibold">₹ {{totalInterest}}</h5>
+      </div>
+
+      <div>
+        <h4 class="fw-bold">Total Payment (Principal + Interest)</h4>
+        <h5 class="fw-semibold">₹{{totalPayment}}</h5>
+      </div>
+    </div>
+
+    <!-- Right Placeholder (Chart removed) -->
+    <div class="col-md-6 result-box">
+    <div style="width: 250px; height: 250px; margin: auto;">
+  <canvas id="emiChart"></canvas>
+</div>
+    </div>
+
+  </div>
+
+</div>
+ 
+</div>
+    </div>
+   
+  </div>
+<app-footer></app-footer>
